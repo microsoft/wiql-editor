@@ -12,10 +12,14 @@ index.html                      - Main entry point
 azure-devops-extension.json     - Extension manifest
 ```
 
-Packaging overrides live inside `extension` so build artifacts containing only
-this directory also include the configs needed by `npm run package:dev`,
-`npm run package:test`, and `npm run package:prod`. Run these commands from
-`extension`.
+Packaging overrides are maintained in `extension/configs`. Both `npm run build:dev`
+and `npm run build:release` also stage them in `../configs`, alongside `extension`,
+for external packaging tasks that expect `<artifact-root>/configs/*.json`.
+Build artifacts must retain both the `extension` and sibling `configs` directories.
+The generated sibling directory is ignored by Git.
+
+The local `npm run package:dev`, `npm run package:test`, and `npm run package:prod`
+commands use `extension/configs` directly. Run these commands from `extension`.
 
 ### Usage ###
 

@@ -1,4 +1,5 @@
 node_modules
+/configs/
 scripts/*.js
 typings
 dist
