@@ -5,11 +5,17 @@
 /scripts                        - Typescript code for extension
 /img                            - Image assets for extension and description
 /typings                        - Typescript typings
+/configs                        - Environment-specific packaging overrides
 
 details.md                      - Description to be shown in marketplace   
 index.html                      - Main entry point
 azure-devops-extension.json     - Extension manifest
 ```
+
+Packaging overrides live inside `extension` so build artifacts containing only
+this directory also include the configs needed by `npm run package:dev`,
+`npm run package:test`, and `npm run package:prod`. Run these commands from
+`extension`.
 
 ### Usage ###
 
